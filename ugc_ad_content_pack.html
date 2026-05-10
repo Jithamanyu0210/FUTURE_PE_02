@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>UGC Ad Content Pack — Minimalist Skincare</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #ffffff;
+    --bg2: #f5f5f3;
+    --bg3: #efefed;
+    --text: #111111;
+    --text2: #555553;
+    --text3: #999997;
+    --border: #e2e2e0;
+    --border2: #ccccca;
+    --radius: 10px;
+    --radius-sm: 6px;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: var(--bg2);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 24px 16px 60px;
+  }
+
+  .wrap { max-width: 760px; margin: 0 auto; }
+
+  /* ── Header ── */
+  .header { margin-bottom: 24px; }
+  .header-badges { display: flex; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+  .header h1 { font-size: 24px; font-weight: 600; margin-bottom: 4px; }
+  .header p { font-size: 13px; color: var(--text2); }
+
+  /* ── Badge ── */
+  .badge {
+    display: inline-block;
+    font-size: 11px; font-weight: 500;
+    padding: 3px 10px; border-radius: 20px;
+    letter-spacing: 0.02em;
+  }
+  .badge-teal  { background:#E1F5EE; color:#0F6E56; border:0.5px solid #9FE1CB; }
+  .badge-purple{ background:#EEEDFE; color:#534AB7; border:0.5px solid #CECBF6; }
+  .badge-blue  { background:#E6F1FB; color:#185FA5; border:0.5px solid #B5D4F4; }
+  .badge-coral { background:#FAECE7; color:#993C1D; border:0.5px solid #F5C4B3; }
+  .badge-amber { background:#FAEEDA; color:#854F0B; border:0.5px solid #FAC775; }
+  .badge-pink  { background:#FBEAF0; color:#993556; border:0.5px solid #F4C0D1; }
+
+  /* ── Stat Cards ── */
+  .stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin-bottom: 24px; }
+  .stat-card { background: var(--bg); border: 0.5px solid var(--border); border-radius: var(--radius-sm); padding: 12px 14px; }
+  .stat-card .num { font-size: 22px; font-weight: 600; }
+  .stat-card .lbl { font-size: 11px; color: var(--text2); margin-top: 2px; }
+
+  /* ── Tabs ── */
+  .tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--border); margin-bottom: 24px; }
+  .tab-btn {
+    background: none; border: none; border-bottom: 2px solid transparent;
+    padding: 8px 16px; font-size: 13px; font-weight: 500; cursor: pointer;
+    color: var(--text2); margin-bottom: -1px; transition: color .15s;
+  }
+  .tab-btn.active { color: var(--text); border-bottom-color: var(--text); }
+  .tab-btn:hover { color: var(--text); }
+
+  /* ── Section ── */
+  .section { margin-bottom: 28px; }
+  .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .section-title { font-size: 11px; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* ── Hook Cards ── */
+  .hooks-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .hook-card {
+    background: var(--bg); border: 0.5px solid var(--border);
+    border-radius: var(--radius); padding: 13px 14px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .hook-meta { display: flex; justify-content: space-between; align-items: flex-start; }
+  .hook-type { font-size: 11px; color: var(--text3); font-weight: 500; }
+  .hook-text { font-size: 14px; line-height: 1.55; color: var(--text); flex: 1; }
+  .copy-btn {
+    align-self: flex-start; font-size: 11px; color: var(--text2); background: none;
+    border: 0.5px solid var(--border2); border-radius: var(--radius-sm);
+    padding: 3px 9px; cursor: pointer; transition: background .15s;
+  }
+  .copy-btn:hover { background: var(--bg2); }
+  .copy-btn.done { color: #0F6E56; border-color: #9FE1CB; }
+
+  /* ── Script Cards ── */
+  .script-card {
+    background: var(--bg); border: 0.5px solid var(--border);
+    border-radius: var(--radius); overflow: hidden; margin-bottom: 8px;
+  }
+  .script-header {
+    width: 100%; display: flex; justify-content: space-between; align-items: center;
+    padding: 13px 14px; background: none; border: none; cursor: pointer; text-align: left;
+  }
+  .script-header:hover { background: var(--bg2); }
+  .script-title { font-weight: 600; font-size: 14px; }
+  .script-meta { font-size: 11px; color: var(--text2); margin-top: 2px; }
+  .script-chevron { font-size: 18px; color: var(--text2); transition: transform .2s; }
+  .script-chevron.open { transform: rotate(180deg); }
+  .script-body {
+    border-top: 0.5px solid var(--border); padding: 14px;
+    display: none;
+  }
+  .script-body.open { display: block; }
+  .script-row { display: flex; gap: 12px; margin-bottom: 10px; }
+  .script-label { font-size: 10px; font-weight: 700; min-width: 60px; padding-top: 2px; letter-spacing: 0.06em; }
+  .script-content { font-size: 13px; line-height: 1.65; color: var(--text); }
+
+  /* ── CTA Bank ── */
+  .cta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .cta-item {
+    background: var(--bg); border: 0.5px solid var(--border);
+    border-radius: var(--radius-sm); padding: 10px 12px;
+    font-size: 12px; line-height: 1.55; color: var(--text);
+  }
+
+  /* ── Captions ── */
+  .caption-item {
+    background: var(--bg); border: 0.5px solid var(--border);
+    border-radius: var(--radius-sm); padding: 12px 14px;
+    font-size: 12px; line-height: 1.7; color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  /* ── AI Generator ── */
+  .generator-box { background: var(--bg2); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 18px; }
+  .gen-controls { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; align-items: center; }
+  .mode-btn {
+    padding: 5px 13px; font-size: 12px; font-weight: 500;
+    border-radius: var(--radius-sm); cursor: pointer;
+    background: transparent; color: var(--text2);
+    border: 0.5px solid var(--border2); transition: all .15s;
+  }
+  .mode-btn.active { background: var(--text); color: var(--bg); border-color: transparent; }
+  select, textarea, input[type=text] {
+    font-family: inherit; font-size: 12px; border-radius: var(--radius-sm);
+    border: 0.5px solid var(--border2); background: var(--bg);
+    color: var(--text); padding: 6px 10px; outline: none;
+  }
+  select:focus, textarea:focus, input[type=text]:focus { border-color: #888; }
+  textarea { resize: vertical; width: 100%; height: 54px; margin-bottom: 8px; display: block; }
+  .api-row { display: flex; gap: 8px; margin-bottom: 8px; align-items: center; }
+  .api-row label { font-size: 12px; color: var(--text2); white-space: nowrap; }
+  .api-row input { flex: 1; }
+  .gen-btn {
+    width: 100%; padding: 10px; font-size: 13px; font-weight: 600;
+    background: var(--text); color: var(--bg);
+    border: none; border-radius: var(--radius-sm); cursor: pointer;
+    transition: opacity .15s;
+  }
+  .gen-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .gen-btn:hover:not(:disabled) { opacity: 0.85; }
+  .output-box {
+    margin-top: 14px; background: var(--bg); border: 0.5px solid var(--border);
+    border-radius: var(--radius-sm); padding: 14px;
+    display: none;
+  }
+  .output-box.show { display: block; }
+  .output-box pre { font-family: inherit; font-size: 13px; line-height: 1.7; white-space: pre-wrap; color: var(--text); }
+
+  /* ── Prompt Library ── */
+  .prompt-card {
+    background: var(--bg); border: 0.5px solid var(--border);
+    border-radius: var(--radius); padding: 13px 14px; margin-bottom: 8px;
+  }
+  .prompt-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .prompt-name { font-size: 13px; font-weight: 600; }
+  .prompt-pre {
+    font-family: "Courier New", monospace; font-size: 11.5px; line-height: 1.65;
+    background: var(--bg2); padding: 10px 12px; border-radius: var(--radius-sm);
+    white-space: pre-wrap; color: var(--text2);
+    max-height: 160px; overflow-y: auto;
+  }
+  .var-table { display: flex; flex-direction: column; gap: 5px; }
+  .var-row { display: flex; gap: 12px; font-size: 12px; }
+  .var-key { font-family: "Courier New", monospace; font-size: 11px; color: #185FA5; min-width: 100px; }
+  .var-desc { color: var(--text2); }
+
+  /* ── Footer ── */
+  .footer {
+    margin-top: 28px; padding-top: 14px; border-top: 0.5px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer p { font-size: 11px; color: var(--text3); }
+
+  /* ── Panel visibility ── */
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  @media (max-width: 560px) {
+    .hooks-grid, .cta-grid { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(2,1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-badges">
+      <span class="badge badge-purple">D2C Skincare</span>
+      <span class="badge badge-blue">Instagram Reels / Shorts</span>
+      <span class="badge badge-teal">Agency-ready</span>
+    </div>
+    <h1>UGC Ad Content Pack</h1>
+    <p>Minimalist · 10% Niacinamide + Zinc Serum · ₹599 · 18–32 y/o urban women with oily/acne-prone skin</p>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat-card"><div class="num">6</div><div class="lbl">Hooks</div></div>
+    <div class="stat-card"><div class="num">3</div><div class="lbl">Scripts</div></div>
+    <div class="stat-card"><div class="num">8</div><div class="lbl">CTAs</div></div>
+    <div class="stat-card"><div class="num">3</div><div class="lbl">Captions</div></div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="pack">Content Pack</button>
+    <button class="tab-btn" data-tab="ai">AI Generator</button>
+    <button class="tab-btn" data-tab="prompts">Prompt Library</button>
+  </div>
+
+  <!-- ══ CONTENT PACK ══ -->
+  <div class="tab-panel active" id="tab-pack">
+
+    <!-- Hooks -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-title">Hooks</span>
+        <span class="badge badge-teal">6 variations</span>
+      </div>
+      <div class="hooks-grid" id="hooks-grid"></div>
+    </div>
+
+    <!-- Scripts -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-title">Ad Scripts</span>
+        <span class="badge badge-purple">problem → solution → CTA</span>
+      </div>
+      <div id="scripts-list"></div>
+    </div>
+
+    <!-- CTAs -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-title">CTA Bank</span>
+      </div>
+      <div class="cta-grid" id="cta-grid"></div>
+    </div>
+
+    <!-- Captions -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-title">Instagram Captions</span>
+      </div>
+      <div id="captions-list"></div>
+    </div>
+
+  </div>
+
+  <!-- ══ AI GENERATOR ══ -->
+  <div class="tab-panel" id="tab-ai">
+    <div class="section">
+      <div class="section-header">
+        <span class="section-title">AI Content Generator</span>
+        <span class="badge badge-blue">Claude-powered</span>
+      </div>
+      <p style="font-size:13px;color:var(--text2);margin-bottom:14px;line-height:1.6;">
+        Generate fresh hooks, scripts, and captions for <strong>Minimalist</strong> on demand.
+        Enter your Anthropic API key to enable generation.
+      </p>
+      <div class="generator-box">
+        <div class="api-row">
+          <label for="api-key">API Key</label>
+          <input type="text" id="api-key" placeholder="sk-ant-..." autocomplete="off" />
+        </div>
+        <div class="gen-controls">
+          <button class="mode-btn active" data-mode="hooks">Hooks</button>
+          <button class="mode-btn" data-mode="script">Script</button>
+          <button class="mode-btn" data-mode="captions">Captions</button>
+          <select id="platform-select" style="margin-left:auto;">
+            <option>Instagram Reels</option>
+            <option>YouTube Shorts</option>
+            <option>TikTok</option>
+            <option>Facebook Reels</option>
+          </select>
+        </div>
+        <textarea id="custom-angle" placeholder="Optional: add a tone or angle (e.g. 'make it funny', 'target college students')"></textarea>
+        <button class="gen-btn" id="gen-btn" onclick="generateContent()">Generate ↗</button>
+        <div class="output-box" id="output-box">
+          <pre id="output-pre"></pre>
+          <button class="copy-btn" style="margin-top:10px;" onclick="copyOutput()">Copy all</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PROMPT LIBRARY ══ -->
+  <div class="tab-panel" id="tab-prompts">
+    <div class="section">
+      <div class="section-header">
+        <span class="section-title">Reusable Prompt Templates</span>
+        <span class="badge badge-amber">Plug-and-play for any brand</span>
+      </div>
+      <p style="font-size:13px;color:var(--text2);margin-bottom:14px;line-height:1.6;">
+        Replace <code style="font-family:'Courier New',monospace;font-size:11px;background:var(--bg2);padding:1px 5px;border-radius:4px;">{variable}</code>
+        fields with your brand's details. Works with Claude, ChatGPT, and Gemini.
+      </p>
+      <div id="prompts-list"></div>
+
+      <div style="margin-top:16px;background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--radius);padding:14px;">
+        <p style="font-size:13px;font-weight:600;margin-bottom:10px;">Variable reference</p>
+        <div class="var-table">
+          <div class="var-row"><span class="var-key">{product}</span><span class="var-desc">Product name (e.g. Niacinamide 10% Serum)</span></div>
+          <div class="var-row"><span class="var-key">{brand}</span><span class="var-desc">Brand name</span></div>
+          <div class="var-row"><span class="var-key">{category}</span><span class="var-desc">Category (skincare, local cafe, SaaS…)</span></div>
+          <div class="var-row"><span class="var-key">{price}</span><span class="var-desc">Price point</span></div>
+          <div class="var-row"><span class="var-key">{audience}</span><span class="var-desc">Target audience description</span></div>
+          <div class="var-row"><span class="var-key">{pain}</span><span class="var-desc">Core pain point the product solves</span></div>
+          <div class="var-row"><span class="var-key">{usp}</span><span class="var-desc">Unique selling proposition</span></div>
+          <div class="var-row"><span class="var-key">{platform}</span><span class="var-desc">Instagram Reels / YouTube Shorts / TikTok</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p>UGC Ad Content Pack · Minimalist · Prompt Engineering Task 2 (2026)</p>
+    <span class="badge badge-teal">Agency-ready</span>
+  </div>
+
+</div>
+
+<script>
+// ──────────────── DATA ────────────────
+const HOOKS = [
+  { id:1, type:"Problem Hook",      text:"POV: You've tried 10 serums and your pores still look like craters 😭", tag:"Relatable", tagCls:"coral" },
+  { id:2, type:"Curiosity Hook",    text:"Dermatologists use ONE ingredient for oily skin — and it's not what you think.", tag:"Curiosity", tagCls:"purple" },
+  { id:3, type:"Transformation Hook",text:"My skin looked the same for 3 years. Then I used this for 21 days.", tag:"Before/After", tagCls:"teal" },
+  { id:4, type:"Social Proof Hook", text:"1.2 million people in India switched to this serum. Here's why I finally tried it.", tag:"Proof", tagCls:"blue" },
+  { id:5, type:"Controversy Hook",  text:"I'm sorry but your ₹3,000 serum is doing the exact same thing as this ₹599 one.", tag:"Controversy", tagCls:"amber" },
+  { id:6, type:"Story Hook",        text:"I started using this during my exams when my skin completely broke out… this is week 3.", tag:"Story", tagCls:"pink" },
+];
+
+const SCRIPTS = [
+  {
+    id:1, title:"Pores & Oil — The 60-sec Reel", platform:"Instagram Reels", duration:"~55 sec",
+    hook:"I had the worst oily, congested skin for years.",
+    problem:"Every morning I'd wake up with my T-zone already shining. My pores were so visible, no filter could fix them. I tried clay masks, toners, expensive serums — nothing stuck.",
+    solution:"Then my friend sent me this — Minimalist 10% Niacinamide Serum. I was sceptical, honestly. But dermatologists literally call niacinamide the 'hardworking' ingredient for a reason. Three drops, every night.",
+    result:"By week 2 my pores looked tighter. By week 4 — my skin had a matte finish I never thought I could get without makeup.",
+    cta:"It's ₹599. No gatekeeping. Link's in bio.",
+  },
+  {
+    id:2, title:"Acne Marks — The 'Honest Review' Format", platform:"Instagram Reels / YouTube Shorts", duration:"~60 sec",
+    hook:"This is my honest, unsponsored review of Minimalist after 30 days.",
+    problem:"I have hyperpigmentation from old acne — those flat brown marks that just won't budge. I've spent so much money on vitamin C serums that either broke me out or did nothing.",
+    solution:"I picked up Minimalist's Alpha Arbutin + Hyaluronic Acid Serum at ₹549. The formula is literally listed on the bottle — no proprietary blends, no mystery ingredients. Just the actives that research actually backs.",
+    result:"I tracked my skin every 7 days. By day 30, those marks had visibly faded. My skin tone is the most even it's been in 2 years.",
+    cta:"If you have dark spots — stop sleeping on this brand. Link in bio to shop.",
+  },
+  {
+    id:3, title:"The 'Dupe Culture' Angle — Trending Format", platform:"Instagram Reels", duration:"~50 sec",
+    hook:"Your ₹4,000 luxury serum? I found the ₹599 version.",
+    problem:"I used to think skincare had to be expensive to work. I was spending 4k on a single serum because the packaging was pretty and the brand felt premium.",
+    solution:"Then I went deep into ingredient labels. The active — niacinamide — was at 5%. Minimalist's has it at 10%, the clinically studied amount, under 600 rupees. Same molecule. Higher concentration. A fraction of the price.",
+    result:"I made the switch 2 months ago. My skin? Better. My bank account? Also better.",
+    cta:"Work smarter, not harder. Minimalist is linked in my bio.",
+  },
+];
+
+const CTAS = [
+  "Link in bio — grab yours before it sells out again.",
+  "Under ₹600. Free shipping. No excuses.",
+  "DM me 'SKIN' and I'll send you the exact routine.",
+  "Save this post for the next time you're about to overpay for skincare.",
+  "Use code GLOW10 for 10% off — link in bio.",
+  "Comment 'PORES' below and I'll reply with my full routine.",
+  "This is your sign to finally try it. Link in bio.",
+  "Tag someone who needs to see this.",
+];
+
+const CAPTIONS = [
+  "Skincare doesn't have to drain your wallet 🧴 3 weeks in and I'm actually shocked at the difference. Full review in the video — Minimalist Niacinamide Serum linked in bio. #skincareroutine #niacinamide #minimalistskincare #acneprone #glowskin",
+  "Not sponsored. Just genuinely in love with this serum. My pores have never looked this tight 😭✨ Save this for your next skincare haul. #cleanbeauty #skincareindia #honestskincare #drugstoreskincare #poreless",
+  "The budget girlies are WINNING 💅 Same active ingredients. A fraction of the price. Full breakdown in the video. #frugalbeauty #skincarebudget #dupeculture #beautyindia #niacinamide",
+];
+
+const PROMPT_TEMPLATES = [
+  {
+    label: "Hook Generator",
+    text: `You are a UGC content strategist for D2C brands. Generate 5 short UGC-style hooks for {product} — a {category} brand.
+
+Each hook must:
+- Be under 15 words
+- Sound like something a real customer would say (not an ad)
+- Create immediate curiosity or emotion
+- Be suited for the first 3 seconds of an Instagram Reel
+
+Target audience: {audience}
+Core pain point: {pain}
+Brand USP: {usp}
+
+Output ONLY the hooks, numbered. No explanations.`
+  },
+  {
+    label: "Script Generator",
+    text: `Write a UGC-style ad script for {product} ({price}) following this framework:
+
+HOOK: One punchy opening line (curiosity or problem)
+PROBLEM: 2-3 sentences of relatable pain the viewer feels
+SOLUTION: 2-3 sentences introducing the product naturally (not salesy)
+RESULT: 1-2 sentences of transformation (specific, believable)
+CTA: One clear, casual call to action
+
+Rules:
+- Sound like a real person talking, not a brand
+- Use casual language, first person
+- No superlatives like "best" or "amazing"
+- Total script: under 75 words
+- Platform: {platform}`
+  },
+  {
+    label: "Caption Generator",
+    text: `Write 3 Instagram captions for a UGC ad post about {product} by {brand}.
+
+Each caption must:
+- Start with an emotion or relatable statement
+- Be 2-4 lines long
+- Include a soft CTA (save, link in bio, etc.)
+- End with 5 relevant hashtags
+- Sound organic, not corporate
+
+Tone: Honest, casual, conversational
+Avoid: Salesy language, excessive emojis, generic hashtags`
+  },
+];
+
+// ──────────────── RENDER ────────────────
+function copyText(text, btn) {
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = "✓ Copied!";
+    btn.classList.add("done");
+    setTimeout(() => { btn.textContent = "Copy"; btn.classList.remove("done"); }, 1400);
+  });
+}
+
+function renderHooks() {
+  const grid = document.getElementById("hooks-grid");
+  grid.innerHTML = HOOKS.map(h => `
+    <div class="hook-card">
+      <div class="hook-meta">
+        <span class="hook-type">#${h.id} · ${h.type}</span>
+        <span class="badge badge-${h.tagCls}">${h.tag}</span>
+      </div>
+      <p class="hook-text">${h.text}</p>
+      <button class="copy-btn" onclick="copyText('${h.text.replace(/'/g,"\\'")}', this)">Copy</button>
+    </div>
+  `).join("");
+}
+
+function renderScripts() {
+  const list = document.getElementById("scripts-list");
+  const labelColors = { HOOK:"#185FA5", PROBLEM:"#993C1D", SOLUTION:"#0F6E56", RESULT:"#534AB7", CTA:"#854F0B" };
+  list.innerHTML = SCRIPTS.map(s => `
+    <div class="script-card">
+      <button class="script-header" onclick="toggleScript(${s.id})">
+        <div>
+          <div class="script-title">${s.title}</div>
+          <div class="script-meta">${s.platform} · ${s.duration}</div>
+        </div>
+        <span class="script-chevron" id="chev-${s.id}">▾</span>
+      </button>
+      <div class="script-body" id="body-${s.id}">
+        ${[["HOOK",s.hook],["PROBLEM",s.problem],["SOLUTION",s.solution],["RESULT",s.result],["CTA",s.cta]]
+          .map(([lbl,txt]) => `
+          <div class="script-row">
+            <span class="script-label" style="color:${labelColors[lbl]}">${lbl}</span>
+            <span class="script-content">${txt}</span>
+          </div>`).join("")}
+      </div>
+    </div>
+  `).join("");
+}
+
+function toggleScript(id) {
+  const body = document.getElementById("body-"+id);
+  const chev = document.getElementById("chev-"+id);
+  const isOpen = body.classList.toggle("open");
+  chev.classList.toggle("open", isOpen);
+}
+
+function renderCTAs() {
+  document.getElementById("cta-grid").innerHTML =
+    CTAS.map(c => `<div class="cta-item">${c}</div>`).join("");
+}
+
+function renderCaptions() {
+  document.getElementById("captions-list").innerHTML =
+    CAPTIONS.map(c => `<div class="caption-item">${c}</div>`).join("");
+}
+
+function renderPrompts() {
+  document.getElementById("prompts-list").innerHTML =
+    PROMPT_TEMPLATES.map(p => `
+      <div class="prompt-card">
+        <div class="prompt-top">
+          <span class="prompt-name">${p.label}</span>
+          <button class="copy-btn" onclick="copyText(decodeURIComponent('${encodeURIComponent(p.text)}'), this)">Copy prompt</button>
+        </div>
+        <pre class="prompt-pre">${p.text}</pre>
+      </div>
+    `).join("");
+}
+
+// ──────────────── TABS ────────────────
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+  });
+});
+
+// ──────────────── MODE BTNS ────────────────
+let currentMode = "hooks";
+document.querySelectorAll(".mode-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentMode = btn.dataset.mode;
+  });
+});
+
+// ──────────────── AI GENERATOR ────────────────
+function buildPrompt() {
+  const platform = document.getElementById("platform-select").value;
+  const custom = document.getElementById("custom-angle").value.trim();
+  const base = `Product: Minimalist 10% Niacinamide + Zinc Serum
+Category: D2C Skincare
+Price: ₹599
+Target audience: 18–32 y/o urban women with oily/acne-prone skin
+Pain points: Pores, acne marks, oily skin
+USP: Clinical-grade actives at honest prices
+Platform: ${platform}`;
+
+  const extra = custom ? `\n\nExtra instruction: ${custom}` : "";
+
+  if (currentMode === "hooks")
+    return base + `\n\nGenerate 6 unique UGC-style hooks. Each hook: under 15 words, sounds like a real customer's first reaction, creates immediate curiosity or emotion. Label each with its hook type (e.g., Problem, Curiosity, Transformation).` + extra;
+  if (currentMode === "script")
+    return base + `\n\nWrite a complete UGC ad script using: HOOK → PROBLEM → SOLUTION → RESULT → CTA. Sound like a real customer voice recording — casual, honest, specific. Keep total under 80 words. Label each section.` + extra;
+  return base + `\n\nWrite 3 Instagram captions for a UGC reel. Each: 2-4 lines, starts with emotion or pain, has a soft CTA, ends with 5 hashtags. Sound organic and honest.` + extra;
+}
+
+async function generateContent() {
+  const apiKey = document.getElementById("api-key").value.trim();
+  if (!apiKey) { alert("Please enter your Anthropic API key."); return; }
+
+  const btn = document.getElementById("gen-btn");
+  const outBox = document.getElementById("output-box");
+  const outPre = document.getElementById("output-pre");
+
+  btn.disabled = true;
+  btn.textContent = "Generating…";
+  outBox.classList.remove("show");
+
+  try {
+    const res = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-api-key": apiKey,
+        "anthropic-version": "2023-06-01",
+        "anthropic-dangerous-direct-browser-access": "true"
+      },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 1000,
+        system: "You are a senior UGC content strategist. Write authentic, non-salesy content that sounds like real customers talking. Follow frameworks precisely.",
+        messages: [{ role: "user", content: buildPrompt() }],
+      }),
+    });
+    const data = await res.json();
+    if (data.error) throw new Error(data.error.message);
+    const text = (data.content || []).map(b => b.text || "").join("");
+    outPre.textContent = text;
+    outBox.classList.add("show");
+  } catch (e) {
+    outPre.textContent = "Error: " + e.message;
+    outBox.classList.add("show");
+  }
+
+  btn.disabled = false;
+  btn.textContent = "Generate ↗";
+}
+
+function copyOutput() {
+  const text = document.getElementById("output-pre").textContent;
+  navigator.clipboard.writeText(text);
+}
+
+// ──────────────── INIT ────────────────
+renderHooks();
+renderScripts();
+renderCTAs();
+renderCaptions();
+renderPrompts();
+</script>
+</body>
+</html>
